@@ -1,0 +1,173 @@
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-version,
+  .print-version * {
+    visibility: visible;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-version {
+    display: block !important;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .print-page {
+    position: relative;
+    width: 100%;
+    min-height: 190mm;
+    box-sizing: border-box;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Professional Header Styling */
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #1e293b;
+    padding-bottom: 6mm;
+    margin-bottom: 5mm;
+  }
+
+  .print-company-info h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: 0.5px;
+  }
+
+  .print-company-info p {
+    margin: 3px 0 0 0;
+    font-size: 10px;
+    color: #475569;
+  }
+
+  .print-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-size: 10px;
+    color: #334155;
+  }
+
+  /* Clean Professional Table */
+  .print-stock-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 9.5px;
+    margin-bottom: auto;
+  }
+
+  .print-stock-table th {
+    background-color: #f1f5f9 !important;
+    color: #0f172a;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    padding: 6px 4px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .print-stock-table td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 4px;
+    vertical-align: middle;
+    color: #1e293b;
+    word-break: break-word;
+  }
+
+  .print-stock-table thead {
+    display: table-header-group;
+  }
+
+  .print-stock-table tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Grand Total Box Styling */
+  .print-grand-total-box {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15mm;
+    margin-top: 6mm;
+    padding-top: 4mm;
+    border-top: 1.5px solid #1e293b;
+  }
+
+  .print-total-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .print-total-item span {
+    font-size: 10px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .print-total-item strong {
+    font-size: 13px;
+    color: #0f172a;
+  }
+
+  /* Footer Signature Area */
+  .print-footer-signature {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 10mm;
+    padding-top: 4mm;
+    border-top: 1px dashed #94a3b8;
+  }
+
+  .signature-line {
+    border-top: 1px solid #475569;
+    width: 50mm;
+    text-align: center;
+    font-size: 9px;
+    color: #475569;
+    padding-top: 2px;
+  }
+
+  .print-system-info {
+    font-size: 8px;
+    color: #64748b;
+  }
+}
